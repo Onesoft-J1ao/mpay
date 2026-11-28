@@ -37,7 +37,7 @@ final class CashierController extends BaseController
         }
         // 成功页只有只读信息；公共布局仍需要明确的 CSRF 占位，避免模板读取未定义变量。
         return view('cashier/success', [
-            'title' => '支付成功 · MPAY',
+            'title' => '支付成功 · ReX',
             'csrf_token' => '',
             'payment' => $result['payment'],
         ]);
@@ -54,7 +54,7 @@ final class CashierController extends BaseController
         $identity = $validator->identity(compact('biz_no', 'token'));
         $data = $cashier->view($identity['biz_no'], $identity['token'], $clock->now());
         return view('cashier/index', [
-            'title' => 'MPAY 收银台',
+            'title' => '支付宝在线支付',
             'csrf_token' => $session->csrfToken(),
             'request_id' => $this->context->id(),
             'biz_no' => $identity['biz_no'],
